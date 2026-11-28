@@ -144,8 +144,9 @@ Decoded and compared:
 | `UCODE_IMAGE` | 287,304 B | **byte-identical to debug** |
 | `UCODE_HASH` | 48 B (`b54e23af…`) | **byte-identical to debug** |
 | `UCODE_SIG` | 96 B (`c9907005…`) | differs (`207634c2…`) |
+| `UCODE_PKEY` | 104 B (`d9429022…`) | differs, 95 of 104 bytes (`0f28639c…`) |
 
-So "DebugSigned" changes the signature only. Same ciphertext, same SHA-384.
+So "DebugSigned" changes the signature and the public key. The image and hash are the same ciphertext. Checked against the 615.71.10 bindata (`g_bindata_kgspGetBinArchiveGspRmFmcGfwDebugSigned_GB202.c` vs `...ProdSigned_GB202.c`); the earlier note that only the signature differed missed the key.
 
 Two things follow, and neither is good news:
 

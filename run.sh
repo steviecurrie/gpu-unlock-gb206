@@ -9,7 +9,7 @@
 set -uo pipefail
 cd "$(dirname "$0")" || exit 1
 
-GPU="${GPU:-0000:08:00.0}"
+GPU="${GPU:-$(./gpu_by_uuid.sh GPU-822abb6a-a76b-7c7e-ea28-aa593a4b63f8)}"
 MODE="${MODE:-read}"
 OUT="${OUT:-gb206-$(date +%Y%m%d-%H%M%S)-$MODE.log}"
 KO="./gpu_peek_gb206.ko"

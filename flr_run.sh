@@ -5,7 +5,7 @@
 set -u
 cd "$(dirname "$0")"
 LOG="${LOG:-$PWD/flr-window-$(date +%Y%m%d-%H%M%S).log}"
-GPU="${GPU:-0000:08:00.0}"
+GPU="${GPU:-$(./gpu_by_uuid.sh GPU-822abb6a-a76b-7c7e-ea28-aa593a4b63f8)}"
 exec > >(tee -a "$LOG") 2>&1
 echo "# start $(date -Is) log=$LOG"
 

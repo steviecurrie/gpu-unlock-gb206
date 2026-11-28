@@ -3,6 +3,7 @@
 # Rate and bank are read before and after. Logs are written as it goes.
 set -u
 cd "$(dirname "$0")/.."
+GPU_ADDR=$(./gpu_by_uuid.sh GPU-822abb6a-a76b-7c7e-ea28-aa593a4b63f8) || { echo "original card not found"; exit 1; }
 FIELD="${FIELD:-size}"
 VAL="${VAL:-0}"
 TAG="${TAG:-$(date +%Y%m%d-%H%M%S)-$FIELD$VAL}"
@@ -21,7 +22,7 @@ rate() {
 		| grep -E 'x fp16->fp16' | grep -E 'fp16_acc_fp32|bf16_acc_fp32'
 }
 bank() {
-	insmod ./gpu_peek_gb206.ko target=0000:08:00.0 && sleep 1 \
+	insmod ./gpu_peek_gb206.ko target=$GPU_ADDR && sleep 1 \
 		&& dmesg | grep -E 'SS0 \(|SS1 \(' | tail -2
 	rmmod gpu_peek_gb206
 }
